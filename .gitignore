@@ -17,3 +17,5 @@ generated/prisma/
 
 # Local uploads
 uploads/
+.vercel
+.env*
