@@ -1,16 +1,52 @@
-# 🎓 LMS AI Backend — Next-Gen Learning Management & AI Platform
+<div align="center">
 
-[![NestJS](https://img.shields.io/badge/NestJS-11.x-E0234E?style=flat&logo=nestjs&logoColor=white)](https://nestjs.com/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-6.x-3178C6?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Google Gemini](https://img.shields.io/badge/AI-Google%20Gemini%203.8%20Flash-8E75B2?style=flat&logo=google&logoColor=white)](https://ai.google.dev/)
-[![Groq](https://img.shields.io/badge/Fallback-Groq%20High--Speed-f55036?style=flat)](https://groq.com/)
-[![Prisma](https://img.shields.io/badge/Prisma-7.x-2D3748?style=flat&logo=prisma&logoColor=white)](https://www.prisma.io/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![Nodemailer](https://img.shields.io/badge/Email-Gmail%20SMTP-EA4335?style=flat&logo=gmail&logoColor=white)](https://nodemailer.com/)
-[![Swagger](https://img.shields.io/badge/Docs-Swagger%20OpenAPI%203.0-85EA2D?style=flat&logo=swagger&logoColor=black)](http://localhost:4000/api/docs)
-[![SSLCommerz](https://img.shields.io/badge/Payment-SSLCommerz-006A4E?style=flat)](https://sslcommerz.com/)
+<img src="docs/images/cover.webp" width="100%" alt="EduPro on desktop and mobile">
 
-A comprehensive, scalable, enterprise-grade backend for modern **Learning Management Systems (LMS)** deeply integrated with **Artificial Intelligence (AI)** engines. Built with **NestJS 11**, **TypeScript**, **Prisma ORM 7**, and **PostgreSQL**, this platform provides complete course lifecycle management, live virtual classrooms, real-time video progress tracking, interactive AI tutoring, real-time SSE streaming, automated PDF certificates with QR verification, SSLCommerz checkout, automated PDF invoices with barcodes, and extensive administrative analytics.
+# EduPro LMS Backend
+
+**The API behind a multi-tenant learning platform with a built-in AI tutor**
+
+<img src="https://img.shields.io/badge/NestJS-E0234E?style=flat-square&logo=nestjs&logoColor=white" alt="NestJS">
+<img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
+<img src="https://img.shields.io/badge/Prisma-2D3748?style=flat-square&logo=prisma&logoColor=white" alt="Prisma">
+<img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL">
+<img src="https://img.shields.io/badge/Google%20Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white" alt="Google Gemini">
+<img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker">
+
+<a href="https://lms-website-khaki-chi.vercel.app"><b>Product site</b></a> &nbsp;·&nbsp; <a href="#-api-reference--endpoints"><b>API reference</b></a> &nbsp;·&nbsp; <a href="#-system-architecture"><b>Architecture</b></a>
+
+</div>
+
+---
+
+Academies use EduPro to sell courses, run live classes, set quizzes and issue certificates from their own website. This service handles all of it: accounts and roles, curriculum, progress, payments, invoices, certificates, analytics and the AI features.
+
+## Highlights
+
+- **AI with a fallback.** Tutor chat (streamed), lesson summaries, flashcards, quiz drafts and assignment feedback run on Google Gemini and switch to Groq if it fails.
+- **Checkout to certificate.** SSLCommerz payment, automatic enrolment, PDF invoice, progress tracking, then a certificate anyone can verify by QR code.
+- **One platform, many academies.** Plans, subscriptions and custom domains for each institution.
+- **Checked on every push.** GitHub Actions builds the app and its Docker image.
+
+## Screenshots
+
+<table>
+<tr>
+<td width="33%"><img src="docs/images/assessments.webp" alt="Product site: quizzes and assessments"><br><sub>Product site: quizzes and assessments</sub></td>
+<td width="33%"><img src="docs/images/academy.webp" alt="An academy's own website"><br><sub>An academy's own website</sub></td>
+<td width="33%"><img src="docs/images/courses.webp" alt="Course catalogue"><br><sub>Course catalogue</sub></td>
+</tr>
+</table>
+
+## The EduPro platform
+
+| Repository | What it is |
+| --- | --- |
+| **lms-backend** | This API |
+| [lms-admin-panel](https://github.com/imamhossenbu/lms-admin-panel) | Panel each academy uses to run its courses |
+| [lms-academy-site](https://github.com/imamhossenbu/lms-academy-site) | Public website and learning area of each academy |
+| [lms-owner-console](https://github.com/imamhossenbu/lms-owner-console) | Console for the platform owner |
+| [lms-website](https://github.com/imamhossenbu/lms-website) | EduPro marketing site |
 
 ---
 
@@ -323,7 +359,7 @@ You can test every endpoint directly from the Swagger UI, complete with Bearer J
 
 ## 🔄 Automated CI/CD Pipeline (GitHub Actions)
 
-A fully automated **GitHub Actions CI/CD pipeline** is configured in [`.github/workflows/ci-cd.yml`](file:///.github/workflows/ci-cd.yml):
+A fully automated **GitHub Actions CI/CD pipeline** is configured in [`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml):
 
 ```mermaid
 graph LR
@@ -349,9 +385,9 @@ graph LR
 
 ## 🐳 Docker & High-Performance Nginx Reverse Proxy
 
-The application includes a production-ready, multi-stage Docker setup orchestrated with **Nginx** reverse proxy in [`docker-compose.yml`](file:///docker-compose.yml):
+The application includes a production-ready, multi-stage Docker setup orchestrated with **Nginx** reverse proxy in [`docker-compose.yml`](docker-compose.yml):
 
-### Key Nginx Features ([`nginx.conf`](file:///nginx.conf)):
+### Key Nginx Features ([`nginx.conf`](nginx.conf)):
 - **Real-Time SSE Streaming (`/ai/tutor-chat/stream`):** Configured with `proxy_buffering off;`, `proxy_cache off;`, and `chunked_transfer_encoding off;` so that AI responses stream smoothly to clients token-by-token.
 - **Large Payload Support:** Configured with `client_max_body_size 100M;` to support video uploads, course assets, and PDF submissions.
 - **Gzip Compression:** Automatically compresses JSON, JS, CSS, and API responses to minimize bandwidth and accelerate mobile load times.
